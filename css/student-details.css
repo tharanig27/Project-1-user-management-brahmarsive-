@@ -1,0 +1,410 @@
+
+/* Add Student Form */
+
+
+/* Add Student Form */
+
+.form-description {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.student-form-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-form-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.student-form-table td {
+    padding: 15px;
+    border: 1px solid var(--line);
+}
+
+.student-form-table td:first-child {
+    width: 30%;
+    font-weight: 600;
+    background: var(--surface);
+}
+
+.student-form-table label {
+    display: block;
+}
+
+.student-form-table input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: inherit;
+    box-sizing: border-box;
+}
+
+.student-form-table input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+
+/* Form Buttons */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.secondary-button {
+    background: var(--surface);
+    color: inherit;
+    border: 1px solid var(--line);
+}
+
+
+/* Mobile View 
+
+@media (max-width: 600px) {
+
+    .student-form-table td {
+        padding: 10px;
+    }
+
+    .student-form-table td:first-child {
+        width: 35%;
+    }
+
+}*/
+
+
+
+/* Student Name */
+
+.student-name-link {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--primary);
+}
+
+.student-name-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Student Profile */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 0;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.profile-header h2 {
+    margin-bottom: 5px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.profile-info-item {
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.profile-info-item small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.profile-info-item strong {
+    display: block;
+    word-break: break-word;
+}
+
+
+/* Assigned Problems */
+
+.problem-name-link {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.problem-name-link:hover {
+    text-decoration: underline;
+}
+
+.problem-statement {
+    padding: 20px;
+    margin: 10px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.problem-statement[hidden] {
+    display: none;
+}
+
+.problem-statement h3 {
+    margin-top: 0;
+}
+
+.problem-statement h4 {
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.problem-statement p {
+    line-height: 1.7;
+}
+
+.problem-statement pre {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+
+/* =================================
+   STUDENT LIST PAGE
+================================= */
+
+/* Page Heading */
+
+.student-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.student-heading h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.student-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* Add Student Button */
+
+.student-page-header .button {
+    white-space: nowrap;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* Student List Panel */
+
+.student-list-panel {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px;
+    overflow: hidden;
+}
+
+
+/* Search Box */
+
+.student-search {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.student-search input {
+    width: 100%;
+    max-width: 380px;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: var(--surface);
+    color: inherit;
+    font-size: 14px;
+}
+
+.student-search input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+
+/* Table Wrapper */
+
+.student-list-panel .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* Student Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 10px;
+}
+
+thead th {
+   text-align:start;
+}
+
+td:first-child {
+    width: 150px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+input:focus {
+    border-color: #4a90e2;
+}
+
+
+/* Student Name Link */
+
+.student-table .student-name-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.student-table .student-name-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Last Row */
+
+.student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Row Hover */
+
+.student-table tbody tr:hover {
+    background: var(--surface);
+}
+
+
+/* Sidebar Link Visibility */
+
+.sidebar .nav-links a {
+    color: #d5d7e8;
+    text-decoration: none;
+}
+
+.sidebar .nav-links a:hover,
+.sidebar .nav-links a.active {
+    color: #ffffff;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .student-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-page-header .button {
+        width: 100%;
+    }
+
+    .student-list-panel {
+        padding: 15px;
+    }
+
+    .student-search input {
+        max-width: 100%;
+    }
+
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

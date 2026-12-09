@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management | SkillTrack</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/student-details.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+            <div class="brand">
+                Skill<span>Track</span>
+            </div>
+            <div class="side-label">
+                Trainer Area
+            </div>
+            <nav class="nav-links">
+                <h3>Dashboard</h3>
+                <h3>Students</h3>
+                <h3>Assignments</h3>
+                <h3>Submissions</h3>
+                <h3>Requests</h3>
+                <h3>Reports</h3>
+            </nav>
+
+            <div class="sidebar-note">
+                Every great developer starts with a great mentor.
+            </div>
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="main-area">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <h2>Student Management</h2>
+
+            <div class="user-chip">
+                <div class="avatar">T</div>
+                <span>Trainer</span>
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+
+            <!-- SECTION 1: STUDENT LIST -->
+
+            
+            <!-- Student List Section -->
+            <section id="studentListSection">
+
+                <!-- Page Heading -->
+                <div class="student-page-header">
+
+                    <div class="student-heading">
+                        <h2>Students</h2>
+                        <p>Add the new students to our platform.</p>
+                    </div>
+
+                    <button type="button" class="button" id="addStudentButton">
+                        + Add Student
+                    </button>
+
+                </div>
+
+
+                <!-- Student List Panel -->
+                <div class="panel student-list-panel">
+
+                    <!-- Search -->
+                    <div class="student-search">
+                        <input type="text" id="searchStudent" class="search-input" placeholder="Search by student name or ID or email...">
+                    </div>
+
+
+                    <!-- Student Table -->
+                    <div class="table-wrap">
+
+                        <table class="student-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Email Address</th>
+                                    <th>Batch</th>
+                                    <th>Completed</th>
+                                    <th>Pending</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTableBody">
+                                <!-- Student rows are added using JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+
+            <!-- SECTION 2: ADD STUDENT FORM -->
+
+            
+            <!-- Add Student Section -->
+            <section id="addStudentSection" hidden>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Add New Student</h2>
+                    </div>
+
+                    <p class="form-description">
+                        Enter the student information below.
+                    </p>
+
+                    <form id="addStudentForm">
+
+                        <div class="student-form-table">
+
+                        <table>
+                            <tbody>
+
+                                    <tr>
+                                        <td><label for="studentId">Student ID</label></td>
+                                        <td>
+                                            <input type="text" id="studentId" placeholder="Enter student ID" required>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td><label for="studentName">Student Name</label></td>
+                                        <td>
+                                            <input type="text" id="studentName" placeholder="Enter student name" required>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td><label for="studentEmail">Email Address</label></td>
+                                    <td>
+                                        <input type="email" id="studentEmail" placeholder="Enter email address" required>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><label for="studentBatch">Batch</label></td>
+                                    <td>
+                                        <input type="text" id="studentBatch" placeholder="Enter batch name" required>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="form-actions">
+
+                            <button type="submit" class="button">
+                                Save Student
+                            </button>
+
+                            <button type="button" class="button secondary-button" id="cancelAddStudent" >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="../js/student-details.js"></script>
+
+</body>
+</html>

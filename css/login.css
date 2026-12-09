@@ -108,3 +108,12 @@
 .login-card button:hover {
     background: var(--primary-dark);
 }
+
+//shown of login and register page 
+#registerForm {
+    display: none;
+}
+
+#loginForm {
+    display: block;
+}

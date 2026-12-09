@@ -3,48 +3,101 @@
     <head>
         <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Login | SkillTrack</title>
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/login.css">
-        <link rel="stylesheet" href="../css/responsive.css"> 
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/login.css">
+        <link rel="stylesheet" href="css/responsive.css">  
     </head>
     <body>
     <main class="login-page">
-    <section class="login-intro">
-        <div class="login-brand">Skill<span>Track</span></div>
-        <h1>Real practice <br> measurable progress</h1>
-        <p>Move beyond theory. Let students practice coding with real challenges and learn through hands-on experience.</p>
-    </section>
-    <section class="login-form-wrap">
-        <form class="login-card" action="#" method="get">
-            <h2>Welcome to Platform</h2>
-            <div class="field">
-                <label for="email">Gmail Address</label>
-                <input id="email" type="email" placeholder="name@example.com" required>
-            </div>
-            <div class="field">
-                <label for="password">Password</label>
-                <input id="password" type="password" placeholder="Enter your password" required>
-            </div>
-            <!--<div class="field">
-                <label for="confirm password">confirm password</label>
-                <input id="confirm password" type="password" placeholder="confirm your password" required></input>
-            </div> 
-            <div class="field" >
-                <label for="login as">login as</label>
-                <select id="cars" name="cars">
-                    <option>student</option>
-                    <option>Trainer</option>
-                </select>
-            </div>     
-            <div class="field">
-                <input type="checkbox"  id="age1" name="age" value="30"> 
-                <label for="summa">0-10</label>
-                <input type="checkbox"  id="age1" name="age" value="15"> 
-                <label for="summa">10-20</label>
-            </div>-->
-                <button type="submit" style="width:100%">Sign in</button>
-        </form>
-    </section>
+        <section class="login-intro">
+            <div class="login-brand">Skill<span>Track</span></div>
+            <h1>Real practice <br> measurable progress</h1>
+            <p>Move beyond theory. Let students practice coding with real challenges and learn through hands-on experience.</p>
+        </section>
+        
+        <!-- Login Form -->
+        <section class="login-form-wrap">
+            <form class="login-card" id="loginForm">
+
+                <h2>Welcome to Platform</h2>
+                <div class="field">
+                    <label for="loginEmail">Gmail Address</label>
+                    <input type="email" id="loginEmail"
+                        placeholder="name@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Enter Password Again" required>
+                </div>
+
+                <button type="submit" class="login-btn">Sign In</button>
+
+                <p class="register-link">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Sign up</a>
+                </p>
+
+            </form>
+
+
+            <!-- Registration Form -->
+            <form class="login-card hidden" id="registerForm">
+
+                <h2>Create Account</h2>
+
+                <div class="field">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName"
+                        placeholder="Enter your name" required>
+                </div>
+
+                <div class="field">
+                    <label for="registerEmail">Gmail Address</label>
+                    <input type="email" id="registerEmail"
+                        placeholder="name@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword"
+                        placeholder="Create a password" required>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Confirm your password" required>
+                </div>
+
+                <div class="field">
+                    <label for="registerRole">Select Role</label>
+
+                    <select id="registerRole" required>
+                        <option value="">Select your role</option>
+                        <option value="student">Student</option>
+                        <option value="trainer">Trainer</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="login-btn">Sign Up</button>
+
+                <p class="register-link">
+                    Already have an account?
+                    <a href="#" id="showLogin">Sign in</a>
+                </p>
+
+            </form>
+
+        </section>
     </main>
-</body>
+    <script src="js/login.js"></script>
+    </body>
 </html>

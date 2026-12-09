@@ -61,6 +61,20 @@ button:hover,
     background: var(--primary-dark);
 }
 
+
+/*login and signup page*/
+.register-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+
 /* Headings and Text */
 h1 {
     margin: 0 0 6px;
@@ -243,3 +257,8 @@ h3 {
     margin-top: 5px;
     flex-shrink: 0;
 }
+
+.hidden{
+    display :none;
+}
+
