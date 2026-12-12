@@ -1,0 +1,264 @@
+
+/* Root Variables */
+:root {
+    --primary: #5b5ce2;
+    --primary-dark: #4546c8;
+
+    --ink: #202238;
+    --muted: #74778b;
+
+    --line: #e8e9f1;
+    --surface: #ffffff;
+    --background: #f6f7fb;
+
+    --green: #159b72;
+    --orange: #d98725;
+    --red: #d84d5b;
+
+    --sidebar: #242540;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--background);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Buttons */
+button,
+.button {
+    display: inline-block;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button:hover,
+.button:hover {
+    background: var(--primary-dark);
+}
+
+
+/*login and signup page*/
+.register-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* Headings and Text */
+h1 {
+    margin: 0 0 6px;
+    font-size: 27px;
+    letter-spacing: -.6px;
+}
+
+h2 {
+    margin: 0 0 15px;
+    font-size: 18px;
+}
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+.helper {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Main Layout */
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    color: #fff;
+    padding: 25px 17px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    padding: 0 12px 30px;
+}
+
+.brand span {
+    color: #59d0de;
+}
+
+.side-label {
+    color: #9c9db5;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 12px;
+}
+
+/* Sidebar Navigation */
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.nav-links h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #d1d5db;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: default;
+}
+
+/* Sidebar Note */
+.sidebar-note {
+    margin: 10px 6px 0;
+    padding: 6px;
+    border-radius: 9px;
+    background: #30314f;
+    color: #c9cae0;
+    font-size: 12px;
+}
+
+/* Top Navigation */
+.topbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 34px;
+}
+
+.topbar small {
+    color: var(--muted);
+}
+
+/* User Profile */
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #eeeeff;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* Page Content */
+.content {
+    max-width: 1250px;
+    padding: 32px 34px 50px;
+    margin: auto;
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* Common Panels and Cards */
+.panel,
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Common Activity */
+.activity-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.hidden{
+    display :none;
+}
+
