@@ -8,6 +8,8 @@ import "./styles/dashboard.css";
 import "./styles/responsive.css";
 import "./styles/assignment.css";
 import "./styles/student-details.css";
+import "./styles/login.css";
+import "./styles/notification.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>

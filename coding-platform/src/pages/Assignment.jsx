@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function Assignment() {
 
@@ -199,12 +200,27 @@ function Assignment() {
                 </div>
 
                 <nav className="nav-links">
-                    <h3>Dashboard</h3>
-                    <h3>Students</h3>
-                    <h3>Assignments</h3>
+
+                    <h3>
+                        <Link to="/dashboard">Dashboard</Link>
+                    </h3>
+
+                    <h3>
+                        <Link to="/student-details">Students</Link>
+                    </h3>
+
+                    <h3>
+                        <Link to="/assignment">Assignments</Link>
+                    </h3>
+
                     <h3>Submissions</h3>
-                    <h3>Requests</h3>
+
+                    <h3>
+                        <Link to="/notification">Requests</Link>
+                    </h3>
+
                     <h3>Reports</h3>
+
                 </nav>
 
                 <div className="sidebar-note">
@@ -219,7 +235,7 @@ function Assignment() {
                 <header className="topbar">
 
                     <div>
-                        <strong>Trainer Space</strong>
+                        <strong>Trainer Dashboard</strong>
                         <br />
                         <small>
                             Guide learning, inspire growth, and track success with SkillTrack.
