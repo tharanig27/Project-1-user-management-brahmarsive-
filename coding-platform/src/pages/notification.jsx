@@ -1,19 +1,19 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import "../styles/notification.css";
+//import "../styles/notification.css";
 
 function Notification() {
 
-    // Sample extension requests
+    // Sample data
     const sampleRequests = [
         {
             id: 1,
             studentName: "Ananya R",
             studentEmail: "ananya@gmail.com",
             assignmentName: "Java Loops",
-            dueDate: "2026-12-15",
-            requestedDate: "2026-12-18",
+            dueDate: "01-11-2026",
+            requestedDate: "04-11-2026",
             reason: "I need additional time to complete the coding tasks.",
             status: "Pending"
         },
@@ -22,8 +22,8 @@ function Notification() {
             studentName: "Rahul K",
             studentEmail: "rahul@gmail.com",
             assignmentName: "JavaScript Basics",
-            dueDate: "2026-12-14",
-            requestedDate: "2026-12-17",
+            dueDate: "14-11-2026",
+            requestedDate: "16-11-2026",
             reason: "I am facing some difficulties in completing the assignment.",
             status: "Pending"
         },
@@ -32,34 +32,34 @@ function Notification() {
             studentName: "Priya S",
             studentEmail: "priya@gmail.com",
             assignmentName: "Python Functions",
-            dueDate: "2026-12-12",
-            requestedDate: "2026-12-15",
+            dueDate: "12-12-2026",
+            requestedDate: "15-12-2026",
             reason: "I was unable to finish the assignment on time.",
             status: "Approved"
         }
     ];
-
+    const Actions=["All", "Pending", "Approved", "Rejected"]
     // Load requests from localStorage
     const [requests, setRequests] = useState(() => {
-
+        //it will check if the req is present in the localstorage
         const savedRequests = localStorage.getItem("extensionRequests");
 
         if (savedRequests) {
             return JSON.parse(savedRequests);
         }
-
-        localStorage.setItem(
-            "extensionRequests",
-            JSON.stringify(sampleRequests)
-        );
+        /*if hte data doesn't store in local storage means it will store the 
+        samlerequest data in the name under extensionRequests
+        */
+        localStorage.setItem("extensionRequests",JSON.stringify(sampleRequests));
 
         return sampleRequests;
     });
 
     const [filter, setFilter] = useState("All");
 
-    // Accept or reject request
-    function handleRequest(id, newStatus) {
+    // Accept or reject request   
+    // handlerequest is button that either accept or reject
+    function handleRequest(id, newStatus) {    //newstatus->pending/rejected/All 
 
         const updatedRequests = requests.map((request) => {
 
@@ -83,9 +83,9 @@ function Notification() {
         alert("Request " + newStatus + " successfully!");
     }
 
-    // Filter requests
+    // Filter requests based on All,acccepted,rejected,pending
     const filteredRequests = requests.filter((request) => {
-        return filter === "All" || request.status === filter;
+        return filter==="All" || request.status === filter; 
     });
 
     // Request counts
@@ -132,14 +132,13 @@ function Notification() {
                         <Link to="/assignment">Assignments</Link>
                     </h3>
 
-                    <h3>Submissions</h3>
+                    <h3><Link to="/submissions">Submissions</Link></h3>
 
                     <h3>
                         <Link to="/notification">Requests</Link>
                     </h3>
 
-                    <h3>Reports</h3>
-
+                    
                 </nav>
 
                 <div className="sidebar-note">
@@ -211,23 +210,37 @@ function Notification() {
                     </div>
 
                     {/* Filter Buttons */}
+
+                    {/*based on the button click it will set the filter and update UI of the selected button*/}
                     <div className="notification-filter">
 
-                        {["All", "Pending", "Approved", "Rejected"].map(
-                            (status) => (
+                        <button
+                            onClick={() => setFilter("All")}
+                            className={filter === "All" ? "filter-active" : ""}
+                        >
+                            All
+                        </button>
 
-                                <button
-                                    key={status}
-                                    className={
-                                        filter === status ? "filter-active" : ""
-                                    }
-                                    onClick={() => setFilter(status)}
-                                >
-                                    {status}
-                                </button>
+                        <button
+                            onClick={() => setFilter("Pending")}
+                            className={filter === "Pending" ? "filter-active" : ""}
+                        >
+                            Pending
+                        </button>
 
-                            )
-                        )}
+                        <button
+                            onClick={() => setFilter("Rejected")}
+                            className={filter === "Rejected" ? "filter-active" : ""}
+                        >
+                            Rejected
+                        </button>
+
+                        <button
+                            onClick={() => setFilter("Approved")}
+                            className={filter === "Approved" ? "filter-active" : ""}
+                        >
+                            Approved
+                        </button>
 
                     </div>
 

@@ -34,7 +34,6 @@ function TrainerDashboard() {
                         <Link to="/notification">Requests</Link>
                     </h3>
 
-                    <h3>Reports</h3>
 
                 </nav>
 

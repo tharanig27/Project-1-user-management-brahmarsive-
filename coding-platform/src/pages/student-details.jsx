@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -11,17 +10,18 @@ function StudentDetails() {
         if (savedStudents) {
             return JSON.parse(savedStudents);
         }
-
-        return [
-            {
-                id: "ST101",
-                name: "Ananya R",
-                email: "ananya@example.com",
-                batch: "C",
-                lifelines: "3 / 3",
-                account: "Active"
-            }
-        ];
+        else{
+            return [
+                {
+                    id: "ST101",
+                    name: "Ananya R",
+                    email: "ananya@example.com",
+                    batch: "C",
+                    lifelines: "3 / 3",
+                    account: "Active"
+                }
+            ];
+        }
     });
 
     // Manage form visibility
@@ -58,6 +58,7 @@ function StudentDetails() {
     }
 
     // Handle form input changes
+    //when i edit the form 
     function handleInputChange(event) {
         const { name, value } = event.target;
 
@@ -69,8 +70,7 @@ function StudentDetails() {
 
     // Add student
     function handleAddStudent(event) {
-        event.preventDefault();
-
+        
         const existingStudent = students.find(function (student) {
             return student.id === formData.id.trim();
         });
@@ -152,13 +152,13 @@ function StudentDetails() {
                         <Link to="/assignment">Assignments</Link>
                     </h3>
 
-                    <h3>Submissions</h3>
+                    <h3><Link to="/submissions">Submissions</Link></h3>
 
                     <h3>
                         <Link to="/notification">Requests</Link>
                     </h3>
 
-                    <h3>Reports</h3>
+                    
 
                 </nav>
 
@@ -274,7 +274,7 @@ function StudentDetails() {
 
                         </section>
 
-                    ) : (
+                    ) : (  //conditional rendering (condition)?"true":"false"
 
                         /* Add Student Form */
                         <section id="addStudentSection">

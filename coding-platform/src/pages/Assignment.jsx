@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -213,13 +212,13 @@ function Assignment() {
                         <Link to="/assignment">Assignments</Link>
                     </h3>
 
-                    <h3>Submissions</h3>
+                    <h3><Link to="/submission">Submissions</Link></h3>
 
                     <h3>
                         <Link to="/notification">Requests</Link>
                     </h3>
 
-                    <h3>Reports</h3>
+                    
 
                 </nav>
 

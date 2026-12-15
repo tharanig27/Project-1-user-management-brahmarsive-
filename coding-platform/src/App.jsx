@@ -10,12 +10,14 @@ function App() {
     return (
     <BrowserRouter>
       <Routes>
-         <Route path="/" element={<Navigate to="/dashboard" />} />
+        <Route path="/" element={<Navigate to="/dashboard" />} />
         <Route path="/dashboard" element={<TrainerDashboard />} />
         <Route path="/assignment" element={<Assignment />} />
         <Route path="/student-details" element={<StudentDetails/>}/>
         <Route path="/login" element={<Login />} />
+        
         <Route path="/notification" element={<Notification/>}/>
+        
       </Routes>
     </BrowserRouter>
     );

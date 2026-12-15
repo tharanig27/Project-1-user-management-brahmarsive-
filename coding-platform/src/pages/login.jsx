@@ -1,6 +1,4 @@
-
 import React, { useState } from "react";
-import "../styles/login.css";
 
 function Login() {
 
@@ -20,35 +18,29 @@ function Login() {
 
     // SHOW REGISTRATION FORM
     function handleShowRegister(event) {
-        event.preventDefault();
         setShowRegister(true);
     }
 
     // SHOW LOGIN FORM
     function handleShowLogin(event) {
-        event.preventDefault();
         setShowRegister(false);
     }
 
     // REGISTRATION FUNCTION
     function handleRegister(event) {
-
-        event.preventDefault();
-
         let name = registerName;
         let email = registerEmail.toLowerCase();
         let password = registerPassword;
         let confirm = confirmRegisterPassword;
         let role = registerRole;
 
-        // Check whether passwords match
         if (password !== confirm) {
             alert("Passwords do not match!");
             return;
         }
 
         // Get existing users
-        let users = JSON.parse(localStorage.getItem("users") || "[]");
+        let users = JSON.parse(localStorage.getItem("users"));
 
         // Check whether email already exists
         let existingUser = null;
@@ -74,10 +66,8 @@ function Login() {
             role: role
         };
 
-        // Add user to array
         users.push(newUser);
 
-        // Store users in localStorage
         localStorage.setItem("users", JSON.stringify(users));
 
         alert("Registration successful! Please login.");
@@ -96,15 +86,12 @@ function Login() {
     // LOGIN FUNCTION
     function handleLogin(event) {
 
-        event.preventDefault();
-
         let email = loginEmail.toLowerCase();
         let password = loginPassword;
 
         // Get registered users
         let users = JSON.parse(localStorage.getItem("users") || "[]");
 
-        // Find matching user
         let user = null;
 
         for (let i = 0; i < users.length; i++) {
@@ -117,7 +104,6 @@ function Login() {
             }
         }
 
-        // Check whether user exists
         if (user) {
 
             alert("Login successful! Welcome " + user.name);
@@ -129,10 +115,7 @@ function Login() {
                 role: user.role
             };
 
-            localStorage.setItem(
-                "loggedInUser",
-                JSON.stringify(loggedInUser)
-            );
+            localStorage.setItem("loggedInUser",JSON.stringify(loggedInUser));
 
             // Redirect based on role
             if (user.role === "student") {
@@ -173,7 +156,7 @@ function Login() {
             <section className="login-form-wrap">
 
                 {/* LOGIN FORM */}
-
+                {/*conditional rendering*/}
                 {!showRegister && (
 
                     <form className="login-card" onSubmit={handleLogin}>
@@ -184,14 +167,7 @@ function Login() {
 
                             <label htmlFor="loginEmail">Gmail Address</label>
 
-                            <input
-                                type="email"
-                                id="loginEmail"
-                                placeholder="name@example.com"
-                                value={loginEmail}
-                                onChange={(e) => setLoginEmail(e.target.value)}
-                                required
-                            />
+                            <input type="email" id="loginEmail" placeholder="name@example.com" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required/>
 
                         </div>
 
@@ -199,14 +175,7 @@ function Login() {
 
                             <label htmlFor="loginPassword">Password</label>
 
-                            <input
-                                type="password"
-                                id="loginPassword"
-                                placeholder="Enter your password"
-                                value={loginPassword}
-                                onChange={(e) => setLoginPassword(e.target.value)}
-                                required
-                            />
+                            <input type="password" id="loginPassword" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required/>
 
                         </div>
 
@@ -237,14 +206,7 @@ function Login() {
 
                             <label htmlFor="registerName">Full Name</label>
 
-                            <input
-                                type="text"
-                                id="registerName"
-                                placeholder="Enter your name"
-                                value={registerName}
-                                onChange={(e) => setRegisterName(e.target.value)}
-                                required
-                            />
+                            <input type="text" id="registerName" placeholder="Enter your name" value={registerName} onChange={(e) => setRegisterName(e.target.value)} required/>
 
                         </div>
 
@@ -252,14 +214,7 @@ function Login() {
 
                             <label htmlFor="registerEmail">Gmail Address</label>
 
-                            <input
-                                type="email"
-                                id="registerEmail"
-                                placeholder="name@example.com"
-                                value={registerEmail}
-                                onChange={(e) => setRegisterEmail(e.target.value)}
-                                required
-                            />
+                            <input type="email" id="registerEmail" placeholder="name@example.com" value={registerEmail} onChange={(e) => setRegisterEmail(e.target.value)} required/>
 
                         </div>
 
@@ -267,14 +222,7 @@ function Login() {
 
                             <label htmlFor="registerPassword">Password</label>
 
-                            <input
-                                type="password"
-                                id="registerPassword"
-                                placeholder="Create a password"
-                                value={registerPassword}
-                                onChange={(e) => setRegisterPassword(e.target.value)}
-                                required
-                            />
+                            <input type="password" id="registerPassword" placeholder="Create a password" value={registerPassword} onChange={(e) => setRegisterPassword(e.target.value)} required/>
 
                         </div>
 
@@ -284,14 +232,7 @@ function Login() {
                                 Confirm Password
                             </label>
 
-                            <input
-                                type="password"
-                                id="confirmRegisterPassword"
-                                placeholder="Confirm your password"
-                                value={confirmRegisterPassword}
-                                onChange={(e) => setConfirmRegisterPassword(e.target.value)}
-                                required
-                            />
+                            <input type="password" id="confirmRegisterPassword" placeholder="Confirm your password" value={confirmRegisterPassword} onChange={(e) => setConfirmRegisterPassword(e.target.value)} required/>
 
                         </div>
 
@@ -299,12 +240,7 @@ function Login() {
 
                             <label htmlFor="registerRole">Select Role</label>
 
-                            <select
-                                id="registerRole"
-                                value={registerRole}
-                                onChange={(e) => setRegisterRole(e.target.value)}
-                                required
-                            >
+                            <select id="registerRole" value={registerRole} onChange={(e) => setRegisterRole(e.target.value)} required>
 
                                 <option value="">Select your role</option>
                                 <option value="student">Student</option>
