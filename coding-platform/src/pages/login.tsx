@@ -1,33 +1,39 @@
+
 import React, { useState } from "react";
 
 function Login() {
 
     // Switch between Login and Register
-    const [showRegister, setShowRegister] = useState(false);
+    const [showLogin, setShowLogin] = useState<boolean>(false);
 
-    // Registration input values
-    const [registerName, setRegisterName] = useState("");
-    const [registerEmail, setRegisterEmail] = useState("");
-    const [registerPassword, setRegisterPassword] = useState("");
-    const [confirmRegisterPassword, setConfirmRegisterPassword] = useState("");
-    const [registerRole, setRegisterRole] = useState("");
+    // Register 
+    const [registerName, setRegisterName] = useState<string>("");
+    const [registerEmail, setRegisterEmail] = useState<string>("");
+    const [registerPassword, setRegisterPassword] = useState<string>("");
+    const [confirmRegisterPassword, setConfirmRegisterPassword] = useState<string>("");
+    const [registerRole, setRegisterRole] = useState<string>("");
 
-    // Login input values
-    const [loginEmail, setLoginEmail] = useState("");
-    const [loginPassword, setLoginPassword] = useState("");
+    // Login 
+    const [loginEmail, setLoginEmail] = useState<string>("");
+    const [loginPassword, setLoginPassword] = useState<string>("");
 
     // SHOW REGISTRATION FORM
-    function handleShowRegister(event) {
-        setShowRegister(true);
+    function handleShowRegister(event: React.MouseEvent<HTMLAnchorElement>) {
+        event.preventDefault();
+        setShowLogin(false);
     }
 
     // SHOW LOGIN FORM
-    function handleShowLogin(event) {
-        setShowRegister(false);
+    function handleShowLogin(event: React.MouseEvent<HTMLAnchorElement>) {
+        event.preventDefault();
+        setShowLogin(true);
     }
 
     // REGISTRATION FUNCTION
-    function handleRegister(event) {
+    function handleRegister(event: React.SubmitEvent<HTMLFormElement>) {
+
+        event.preventDefault();
+
         let name = registerName;
         let email = registerEmail.toLowerCase();
         let password = registerPassword;
@@ -40,7 +46,7 @@ function Login() {
         }
 
         // Get existing users
-        let users = JSON.parse(localStorage.getItem("users"));
+        let users = JSON.parse(localStorage.getItem("users") || "[]");
 
         // Check whether email already exists
         let existingUser = null;
@@ -80,11 +86,13 @@ function Login() {
         setRegisterRole("");
 
         // Show login form
-        setShowRegister(false);
+        setShowLogin(true);
     }
 
     // LOGIN FUNCTION
-    function handleLogin(event) {
+    function handleLogin(event: React.SubmitEvent<HTMLFormElement>) {
+
+        event.preventDefault();
 
         let email = loginEmail.toLowerCase();
         let password = loginPassword;
@@ -95,10 +103,7 @@ function Login() {
         let user = null;
 
         for (let i = 0; i < users.length; i++) {
-
-            if (users[i].email === email &&
-                users[i].password === password) {
-
+            if (users[i].email === email && users[i].password === password) {
                 user = users[i];
                 break;
             }
@@ -109,20 +114,16 @@ function Login() {
             alert("Login successful! Welcome " + user.name);
 
             // Store logged-in user details
-            let loggedInUser = {
-                name: user.name,
-                email: user.email,
-                role: user.role
-            };
+            let loggedInUser = {name: user.name, email: user.email, role: user.role};
 
-            localStorage.setItem("loggedInUser",JSON.stringify(loggedInUser));
+            localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
 
             // Redirect based on role
             if (user.role === "student") {
-                window.location.href = "/student/dashboard";
+                window.location.href = "/dashboard";
             }
             else if (user.role === "trainer") {
-                window.location.href = "/trainer/dashboard";
+                window.location.href = "/dashboard";
             }
 
         }
@@ -130,7 +131,7 @@ function Login() {
             alert("Invalid email or password!");
         }
     }
-
+    
     return (
 
         <main className="login-page">
@@ -156,8 +157,8 @@ function Login() {
             <section className="login-form-wrap">
 
                 {/* LOGIN FORM */}
-                {/*conditional rendering*/}
-                {!showRegister && (
+
+                {showLogin && (
 
                     <form className="login-card" onSubmit={handleLogin}>
 
@@ -165,9 +166,16 @@ function Login() {
 
                         <div className="field">
 
-                            <label htmlFor="loginEmail">Gmail Address</label>
+                            <label htmlFor="loginEmail">Email Address</label>
 
-                            <input type="email" id="loginEmail" placeholder="name@example.com" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required/>
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="name@example.com"
+                                value={loginEmail}
+                                onChange={(e) => setLoginEmail(e.target.value)}
+                                required
+                            />
 
                         </div>
 
@@ -175,7 +183,14 @@ function Login() {
 
                             <label htmlFor="loginPassword">Password</label>
 
-                            <input type="password" id="loginPassword" placeholder="Enter your password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required/>
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                value={loginPassword}
+                                onChange={(e) => setLoginPassword(e.target.value)}
+                                required
+                            />
 
                         </div>
 
@@ -191,12 +206,11 @@ function Login() {
                         </p>
 
                     </form>
-
                 )}
 
                 {/* REGISTRATION FORM */}
 
-                {showRegister && (
+                {!showLogin && (
 
                     <form className="login-card" onSubmit={handleRegister}>
 
@@ -206,15 +220,29 @@ function Login() {
 
                             <label htmlFor="registerName">Full Name</label>
 
-                            <input type="text" id="registerName" placeholder="Enter your name" value={registerName} onChange={(e) => setRegisterName(e.target.value)} required/>
+                            <input
+                                type="text"
+                                id="registerName"
+                                placeholder="Enter your name"
+                                value={registerName}
+                                onChange={(e) => setRegisterName(e.target.value)}
+                                required
+                            />
 
                         </div>
 
                         <div className="field">
 
-                            <label htmlFor="registerEmail">Gmail Address</label>
+                            <label htmlFor="registerEmail">Email Address</label>
 
-                            <input type="email" id="registerEmail" placeholder="name@example.com" value={registerEmail} onChange={(e) => setRegisterEmail(e.target.value)} required/>
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="name@example.com"
+                                value={registerEmail}
+                                onChange={(e) => setRegisterEmail(e.target.value)}
+                                required
+                            />
 
                         </div>
 
@@ -222,7 +250,14 @@ function Login() {
 
                             <label htmlFor="registerPassword">Password</label>
 
-                            <input type="password" id="registerPassword" placeholder="Create a password" value={registerPassword} onChange={(e) => setRegisterPassword(e.target.value)} required/>
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Create a password"
+                                value={registerPassword}
+                                onChange={(e) => setRegisterPassword(e.target.value)}
+                                required
+                            />
 
                         </div>
 
@@ -232,7 +267,14 @@ function Login() {
                                 Confirm Password
                             </label>
 
-                            <input type="password" id="confirmRegisterPassword" placeholder="Confirm your password" value={confirmRegisterPassword} onChange={(e) => setConfirmRegisterPassword(e.target.value)} required/>
+                            <input
+                                type="password"
+                                id="confirmRegisterPassword"
+                                placeholder="Confirm your password"
+                                value={confirmRegisterPassword}
+                                onChange={(e) => setConfirmRegisterPassword(e.target.value)}
+                                required
+                            />
 
                         </div>
 
@@ -240,7 +282,12 @@ function Login() {
 
                             <label htmlFor="registerRole">Select Role</label>
 
-                            <select id="registerRole" value={registerRole} onChange={(e) => setRegisterRole(e.target.value)} required>
+                            <select
+                                id="registerRole"
+                                value={registerRole}
+                                onChange={(e) => setRegisterRole(e.target.value)}
+                                required
+                            >
 
                                 <option value="">Select your role</option>
                                 <option value="student">Student</option>

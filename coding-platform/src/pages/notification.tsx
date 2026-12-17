@@ -1,12 +1,26 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-//import "../styles/notification.css";
+
+// Request status type
+type RequestStatus = "Pending" | "Approved" | "Rejected";
+
+// Request interface
+interface Request {
+    id: number;
+    studentName: string;
+    studentEmail: string;
+    assignmentName: string;
+    dueDate: string;
+    requestedDate: string;
+    reason: string;
+    status: RequestStatus;
+}
 
 function Notification() {
 
     // Sample data
-    const sampleRequests = [
+    const sampleRequests: Request[] = [
         {
             id: 1,
             studentName: "Ananya R",
@@ -38,28 +52,32 @@ function Notification() {
             status: "Approved"
         }
     ];
-    const Actions=["All", "Pending", "Approved", "Rejected"]
+
+    const Actions = ["All", "Pending", "Approved", "Rejected"];
+
     // Load requests from localStorage
-    const [requests, setRequests] = useState(() => {
-        //it will check if the req is present in the localstorage
+    const [requests, setRequests] = useState<Request[]>(() => {
+
+        // Check if requests are present in localStorage
         const savedRequests = localStorage.getItem("extensionRequests");
 
         if (savedRequests) {
-            return JSON.parse(savedRequests);
+            return JSON.parse(savedRequests) as Request[];
         }
-        /*if hte data doesn't store in local storage means it will store the 
-        samlerequest data in the name under extensionRequests
-        */
-        localStorage.setItem("extensionRequests",JSON.stringify(sampleRequests));
+
+        // Store sample requests if no data is available
+        localStorage.setItem(
+            "extensionRequests",
+            JSON.stringify(sampleRequests)
+        );
 
         return sampleRequests;
     });
 
-    const [filter, setFilter] = useState("All");
+    const [filter, setFilter] = useState<string>("All");
 
-    // Accept or reject request   
-    // handlerequest is button that either accept or reject
-    function handleRequest(id, newStatus) {    //newstatus->pending/rejected/All 
+    // Accept or reject request
+    function handleRequest(id: number, newStatus: RequestStatus) {
 
         const updatedRequests = requests.map((request) => {
 
@@ -83,9 +101,9 @@ function Notification() {
         alert("Request " + newStatus + " successfully!");
     }
 
-    // Filter requests based on All,acccepted,rejected,pending
+    // Filter requests
     const filteredRequests = requests.filter((request) => {
-        return filter==="All" || request.status === filter; 
+        return filter === "All" || request.status === filter;
     });
 
     // Request counts
@@ -132,13 +150,14 @@ function Notification() {
                         <Link to="/assignment">Assignments</Link>
                     </h3>
 
-                    <h3><Link to="/submissions">Submissions</Link></h3>
+                    <h3>
+                        <Link to="/submissions">Submissions</Link>
+                    </h3>
 
                     <h3>
                         <Link to="/notification">Requests</Link>
                     </h3>
 
-                    
                 </nav>
 
                 <div className="sidebar-note">
@@ -210,8 +229,6 @@ function Notification() {
                     </div>
 
                     {/* Filter Buttons */}
-
-                    {/*based on the button click it will set the filter and update UI of the selected button*/}
                     <div className="notification-filter">
 
                         <button
@@ -351,6 +368,7 @@ function Notification() {
             </main>
 
         </div>
+
     );
 }
 

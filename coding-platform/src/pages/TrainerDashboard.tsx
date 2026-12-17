@@ -1,6 +1,10 @@
+
 import { Link } from "react-router-dom";
+
 function TrainerDashboard() {
+
     return (
+
         <div className="app-shell">
 
             {/* Sidebar */}
@@ -33,7 +37,6 @@ function TrainerDashboard() {
                     <h3>
                         <Link to="/notification">Requests</Link>
                     </h3>
-
 
                 </nav>
 
@@ -273,6 +276,7 @@ function TrainerDashboard() {
             </main>
 
         </div>
+
     );
 }
 

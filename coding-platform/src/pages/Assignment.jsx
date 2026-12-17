@@ -35,16 +35,10 @@ function Assignment() {
 
     }, []);
 
-    // Get Batch Name
+    // Get Batch Name 
+    //java/python/c
     function getStudentBatchName(batch) {
-
-        if (!batch) {
-            return "";
-        }
-
-        let batchParts = batch.split("-");
-
-        return batchParts[batchParts.length - 1].trim();
+        return batch ? batch.trim() : "";
     }
 
     // Search Students
@@ -57,7 +51,8 @@ function Assignment() {
 
     });
 
-    // Get Students Based on Assignment Type
+    // filter the students based on Assignment Type
+
     let selectedStudentList = [];
 
     if (assignmentType === "individual") {
@@ -75,7 +70,7 @@ function Assignment() {
 
     }
 
-    // Select or Unselect Students
+    // Select or Unselect Students in individual
     function handleStudentChange(studentId) {
 
         if (selectedStudents.includes(studentId)) {
@@ -229,18 +224,13 @@ function Assignment() {
             </div>
 
             {/* Main Content */}
-            <main className="main-content">
+            <main className="main-area">
 
                 <header className="topbar">
-
                     <div>
-                        <strong>Trainer Dashboard</strong>
-                        <br />
-                        <small>
-                            Guide learning, inspire growth, and track success with SkillTrack.
-                        </small>
+                       <strong>Assignment Management</strong><br/>
+                       <small>Guide learning, inspire growth, and track success with SkillTrack.</small>
                     </div>
-
                     <div className="user-chip">
                         <div className="avatar">TR</div>
                         <span>Trainer</span>
@@ -248,476 +238,474 @@ function Assignment() {
 
                 </header>
 
-                {/* Page Header */}
-                <div className="page-header">
+                <section className="content">
+                    <div className="page-heading">
 
-                    <div>
-                        <h1>Create Assignment</h1>
-                        <p>
-                            Prepare coding assignments and assign them to your students.
-                        </p>
-                    </div>
-
-                </div>
-
-                {/* Assignment Form */}
-                <form onSubmit={handleSubmit}>
-
-                    {/* Problem Details */}
-                    <section className="form-card">
-
-                        <div className="section-header">
-                            <h2>Problem Details</h2>
-                            <p>Enter the assignment information.</p>
-                        </div>
-
-                        <div className="form-group">
-
-                            <label htmlFor="assignmentTitle">
-                                Assignment Title
-                            </label>
-
-                            <input
-                                type="text"
-                                id="assignmentTitle"
-                                placeholder="Enter assignment title"
-                                value={assignmentTitle}
-                                onChange={(event) =>
-                                    setAssignmentTitle(event.target.value)
-                                }
-                                required
-                            />
-
-                        </div>
-
-                        <div className="form-group">
-
-                            <label htmlFor="instructions">
-                                Problem Description
-                            </label>
-
-                            <textarea
-                                id="instructions"
-                                rows="4"
-                                placeholder="Enter the problem description and instructions"
-                                value={instructions}
-                                onChange={(event) =>
-                                    setInstructions(event.target.value)
-                                }
-                                required
-                            />
-
-                        </div>
-
-                        <div className="form-row">
-
-                            <div className="form-group">
-
-                                <label htmlFor="startDate">
-                                    Start Date
-                                </label>
-
-                                <input
-                                    type="date"
-                                    id="startDate"
-                                    value={startDate}
-                                    onChange={(event) =>
-                                        setStartDate(event.target.value)
-                                    }
-                                    required
-                                />
-
-                            </div>
-
-                            <div className="form-group">
-
-                                <label htmlFor="dueDate">
-                                    Due Date
-                                </label>
-
-                                <input
-                                    type="date"
-                                    id="dueDate"
-                                    min={startDate}
-                                    value={dueDate}
-                                    onChange={(event) =>
-                                        setDueDate(event.target.value)
-                                    }
-                                    required
-                                />
-
-                            </div>
-
-                            <div className="form-group">
-
-                                <label htmlFor="marks">
-                                    Maximum Marks
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="marks"
-                                    placeholder="Example: 100"
-                                    value={marks}
-                                    onChange={(event) =>
-                                        setMarks(event.target.value)
-                                    }
-                                    required
-                                />
-
-                            </div>
-
-                        </div>
-
-                    </section>
-
-                    {/* Assign To */}
-                    <section className="form-card">
-
-                        <div className="section-header">
-                            <h2>Assign To</h2>
-
-                            <p>
-                                Choose individual students or assign the problem to an entire batch.
+                        <div>
+                            <h1>Create Assignment</h1>
+                            <p className="subtitle">
+                                Prepare coding assignments and assign them to your students.
                             </p>
                         </div>
 
-                        {/* Assignment Type */}
-                        <div className="assignment-type-options">
+                    </div>
 
-                            <label
-                                className={`option-card ${
-                                    assignmentType === "individual" ? "selected" : ""
-                                }`}
-                            >
+                    {/*Form */}
+                    <form onSubmit={handleSubmit}>
 
-                                <input
-                                    type="radio"
-                                    name="assignmentType"
-                                    value="individual"
-                                    checked={assignmentType === "individual"}
-                                    onChange={() => {
-                                        setAssignmentType("individual");
-                                    }}
-                                />
+                        {/* Problem Details */}
+                        <section className="form-card">
 
-                                <div>
-                                    <h3>Individual Students</h3>
-                                    <p>Select one or multiple students.</p>
-                                </div>
+                            <div className="section-header">
+                                <h2>Problem Details</h2>
+                                <p>Enter the assignment information.</p>
+                            </div>
 
-                            </label>
+                            <div className="form-group">
 
-                            <label
-                                className={`option-card ${
-                                    assignmentType === "batch" ? "selected" : ""
-                                }`}
-                            >
+                                <label htmlFor="assignmentTitle">
+                                    Assignment Title
+                                </label>
 
                                 <input
-                                    type="radio"
-                                    name="assignmentType"
-                                    value="batch"
-                                    checked={assignmentType === "batch"}
-                                    onChange={() => {
-                                        setAssignmentType("batch");
-                                    }}
+                                    type="text"
+                                    id="assignmentTitle"
+                                    placeholder="Enter assignment title"
+                                    value={assignmentTitle}
+                                    onChange={(event) =>
+                                        setAssignmentTitle(event.target.value)
+                                    }
+                                    required
                                 />
 
-                                <div>
-                                    <h3>Entire Batch</h3>
-                                    <p>Assign to all students in a batch.</p>
-                                </div>
+                            </div>
 
-                            </label>
+                            <div className="form-group">
 
-                        </div>
+                                <label htmlFor="instructions">
+                                    Problem Description
+                                </label>
 
-                        {/* Individual Student Selection */}
-                        {assignmentType === "individual" && (
+                                <textarea
+                                    id="instructions"
+                                    rows="4"
+                                    placeholder="Enter the problem description and instructions"
+                                    value={instructions}
+                                    onChange={(event) =>
+                                        setInstructions(event.target.value)
+                                    }
+                                    required
+                                />
 
-                            <div className="selection-section individual-section">
+                            </div>
 
-                                <h3>Select Students</h3>
+                            <div className="form-row">
 
-                                <div className="student-dropdown">
+                                <div className="form-group">
 
-                                    <button
-                                        type="button"
-                                        className="dropdown-button"
-                                        onClick={() =>
-                                            setIsDropdownOpen(!isDropdownOpen)
+                                    <label htmlFor="startDate">
+                                        Start Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="startDate"
+                                        value={startDate}
+                                        onChange={(event) =>
+                                            setStartDate(event.target.value)
                                         }
-                                        aria-expanded={isDropdownOpen}
-                                    >
+                                        required
+                                    />
 
-                                        <span>
-                                            {selectedStudents.length === 0
-                                                ? "Choose students"
-                                                : selectedStudents.length + " student(s) selected"}
-                                        </span>
+                                </div>
 
-                                        <span className="dropdown-arrow">
-                                            &#9662;
-                                        </span>
+                                <div className="form-group">
 
-                                    </button>
+                                    <label htmlFor="dueDate">
+                                        Due Date
+                                    </label>
 
-                                    {/* Student Dropdown Menu */}
-                                    {isDropdownOpen && (
+                                    <input
+                                        type="date"
+                                        id="dueDate"
+                                        min={startDate}
+                                        value={dueDate}
+                                        onChange={(event) =>
+                                            setDueDate(event.target.value)
+                                        }
+                                        required
+                                    />
 
-                                        <div className="dropdown-menu">
+                                </div>
 
-                                            <input
-                                                type="text"
-                                                placeholder="Search by student name or email..."
-                                                value={searchText}
-                                                onChange={(event) =>
-                                                    setSearchText(event.target.value)
-                                                }
-                                            />
+                                <div className="form-group">
 
-                                            <div className="dropdown-list">
+                                    <label htmlFor="marks">
+                                        Maximum Marks
+                                    </label>
 
-                                                {filteredStudents.map((student) => (
+                                    <input
+                                        type="number"
+                                        id="marks"
+                                        placeholder="Example: 100"
+                                        value={marks}
+                                        onChange={(event) =>
+                                            setMarks(event.target.value)
+                                        }
+                                        required
+                                    />
 
-                                                    <div
-                                                        className="student-option"
-                                                        key={student.id}
-                                                    >
+                                </div>
 
-                                                        <input
-                                                            type="checkbox"
-                                                            name="selectedStudents"
-                                                            value={student.id}
-                                                            checked={selectedStudents.includes(student.id)}
-                                                            onChange={() =>
-                                                                handleStudentChange(student.id)
-                                                            }
-                                                        />
+                            </div>
 
-                                                        <span>
-                                                            {student.name}
-                                                        </span>
+                        </section>
 
-                                                    </div>
+                        {/* Assign To */}
+                        <section className="form-card">
 
-                                                ))}
+                            <div className="section-header">
+                                <h2>Assign To</h2>
+
+                                <p>
+                                    Choose individual students or assign the problem to an entire batch.
+                                </p>
+                            </div>
+
+                            {/* Assignment Type */}
+                            <div className="assignment-type-options">
+
+                                <label
+                                    className={`option-card ${
+                                        assignmentType === "individual" ? "selected" : ""
+                                    }`}
+                                >
+
+                                    <input
+                                        type="radio"
+                                        name="assignmentType"
+                                        value="individual"
+                                        checked={assignmentType === "individual"}
+                                        onChange={() => {
+                                            setAssignmentType("individual");
+                                        }}
+                                    />
+
+                                    <div>
+                                        <h3>Individual Students</h3>
+                                        <p>Select one or multiple students.</p>
+                                    </div>
+
+                                </label>
+
+                                <label
+                                    className={`option-card ${
+                                        assignmentType === "batch" ? "selected" : ""
+                                    }`}
+                                >
+
+                                    <input
+                                        type="radio"
+                                        name="assignmentType"
+                                        value="batch"
+                                        checked={assignmentType === "batch"}
+                                        onChange={() => {
+                                            setAssignmentType("batch");
+                                        }}
+                                    />
+
+                                    <div>
+                                        <h3>Entire Batch</h3>
+                                        <p>Assign to all students in a batch.</p>
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+                            {/* Individual Student Selection */}
+                            {assignmentType === "individual" && (
+
+                                <div className="selection-section individual-section">
+
+                                    <h3>Select Students</h3>
+
+                                    <div className="student-dropdown">
+
+                                        <button
+                                            type="button"
+                                            className="dropdown-button"
+                                            onClick={() =>
+                                                setIsDropdownOpen(!isDropdownOpen)
+                                            }
+                                            
+                                        >
+
+                                            <span>
+                                                {selectedStudents.length === 0
+                                                    ? "Choose students"
+                                                    : selectedStudents.length + " student(s) selected"}
+                                            </span>
+
+                                            <span className="dropdown-arrow">
+                                                &#9662;
+                                            </span>
+
+                                        </button>
+
+                                        {/* Student Dropdown Menu */}
+                                        {isDropdownOpen && (
+
+                                            <div className="dropdown-menu">
+
+                                                <input
+                                                    type="text"
+                                                    placeholder="Search by student name or email..."
+                                                    value={searchText}
+                                                    onChange={(event) =>
+                                                        setSearchText(event.target.value)
+                                                    }
+                                                />
+
+                                                <div className="dropdown-list">
+
+                                                    {filteredStudents.map((student) => (
+
+                                                        <div className="student-option" key={student.id}>                                                           
+                                            
+                                                            <input
+                                                                type="checkbox"
+                                                                name="selectedStudents"
+                                                                value={student.id}
+                                                                checked={selectedStudents.includes(student.id)}
+                                                                onChange={() =>
+                                                                    handleStudentChange(student.id)
+                                                                }
+                                                            />
+
+                                                            <span>
+                                                                {student.name}
+                                                            </span>
+
+                                                        </div>
+
+                                                    ))}
+
+                                                </div>
+
+                                                {filteredStudents.length === 0 && (
+
+                                                    <p className="no-students">
+                                                        No students found.
+                                                    </p>
+
+                                                )}
 
                                             </div>
 
-                                            {filteredStudents.length === 0 && (
+                                        )}
 
-                                                <p className="no-students">
-                                                    No students found.
-                                                </p>
+                                    </div>
+
+                                    <p className="selection-hint">
+                                        You can select multiple students from the dropdown.
+                                    </p>
+
+                                </div>
+
+                            )}
+
+                            {/* Batch Selection */}
+                            {assignmentType === "batch" && (
+
+                                <div className="selection-section batch-section">
+
+                                    <h3>Select Batch</h3>
+
+                                    <div className="batch-options">
+
+                                        <label
+                                            className={`batch-card ${
+                                                selectedBatch === "Java" ? "selected" : ""
+                                            }`}
+                                        >
+
+                                            <input
+                                                type="radio"
+                                                name="selectedBatch"
+                                                value="Java"
+                                                checked={selectedBatch === "Java"}
+                                                onChange={() => setSelectedBatch("Java")}
+                                            />
+
+                                            <span className="batch-card-content">
+                                                <strong>Java Batch</strong>
+                                                <small>Students learning Java</small>
+                                            </span>
+
+                                        </label>
+
+                                        <label
+                                            className={`batch-card ${
+                                                selectedBatch === "Python" ? "selected" : ""
+                                            }`}
+                                        >
+
+                                            <input
+                                                type="radio"
+                                                name="selectedBatch"
+                                                value="Python"
+                                                checked={selectedBatch === "Python"}
+                                                onChange={() => setSelectedBatch("Python")}
+                                            />
+
+                                            <span className="batch-card-content">
+                                                <strong>Python Batch</strong>
+                                                <small>Students learning Python</small>
+                                            </span>
+
+                                        </label>
+
+                                        <label
+                                            className={`batch-card ${
+                                                selectedBatch === "C" ? "selected" : ""
+                                            }`}
+                                        >
+
+                                            <input
+                                                type="radio"
+                                                name="selectedBatch"
+                                                value="C"
+                                                checked={selectedBatch === "C"}
+                                                onChange={() => setSelectedBatch("C")}
+                                            />
+
+                                            <span className="batch-card-content">
+                                                <strong>C Batch</strong>
+                                                <small>Students learning C</small>
+                                            </span>
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                            )}
+
+                            {/* Selected Students Table */}
+                            <div className="selected-students-section">
+
+                                <div className="table-heading">
+
+                                    <div>
+                                        <h3>Selected Students</h3>
+
+                                        <p>
+                                            {selectedStudentList.length === 0
+                                                ? "No students selected"
+                                                : selectedStudentList.length + " student(s) selected"}
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div className="table-container">
+
+                                    <table className="selected-students-table">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Student ID</th>
+                                                <th>Student Name</th>
+                                                <th>Email</th>
+                                                <th>Batch</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+
+                                            {selectedStudentList.length === 0 ? (
+
+                                                <tr>
+                                                    <td colSpan="5" className="empty-table">
+                                                        No students selected yet.
+                                                    </td>
+                                                </tr>
+
+                                            ) : (
+
+                                                selectedStudentList.map((student) => (
+
+                                                    <tr key={student.id}>
+
+                                                        <td>{student.id}</td>
+                                                        <td>{student.name}</td>
+                                                        <td>{student.email}</td>
+                                                        <td>{student.batch}</td>
+
+                                                        <td>
+
+                                                            {assignmentType === "individual" ? (
+
+                                                                <button
+                                                                    type="button"
+                                                                    className="remove-student"
+                                                                    onClick={() =>
+                                                                        removeStudent(student.id)
+                                                                    }
+                                                                >
+                                                                    Remove
+                                                                </button>
+
+                                                            ) : (
+
+                                                                "Batch Member"
+
+                                                            )}
+
+                                                        </td>
+
+                                                    </tr>
+
+                                                ))
 
                                             )}
 
-                                        </div>
+                                        </tbody>
 
-                                    )}
-
-                                </div>
-
-                                <p className="selection-hint">
-                                    You can select multiple students from the dropdown.
-                                </p>
-
-                            </div>
-
-                        )}
-
-                        {/* Batch Selection */}
-                        {assignmentType === "batch" && (
-
-                            <div className="selection-section batch-section">
-
-                                <h3>Select Batch</h3>
-
-                                <div className="batch-options">
-
-                                    <label
-                                        className={`batch-card ${
-                                            selectedBatch === "Java" ? "selected" : ""
-                                        }`}
-                                    >
-
-                                        <input
-                                            type="radio"
-                                            name="selectedBatch"
-                                            value="Java"
-                                            checked={selectedBatch === "Java"}
-                                            onChange={() => setSelectedBatch("Java")}
-                                        />
-
-                                        <span className="batch-card-content">
-                                            <strong>Java Batch</strong>
-                                            <small>Students learning Java</small>
-                                        </span>
-
-                                    </label>
-
-                                    <label
-                                        className={`batch-card ${
-                                            selectedBatch === "Python" ? "selected" : ""
-                                        }`}
-                                    >
-
-                                        <input
-                                            type="radio"
-                                            name="selectedBatch"
-                                            value="Python"
-                                            checked={selectedBatch === "Python"}
-                                            onChange={() => setSelectedBatch("Python")}
-                                        />
-
-                                        <span className="batch-card-content">
-                                            <strong>Python Batch</strong>
-                                            <small>Students learning Python</small>
-                                        </span>
-
-                                    </label>
-
-                                    <label
-                                        className={`batch-card ${
-                                            selectedBatch === "C" ? "selected" : ""
-                                        }`}
-                                    >
-
-                                        <input
-                                            type="radio"
-                                            name="selectedBatch"
-                                            value="C"
-                                            checked={selectedBatch === "C"}
-                                            onChange={() => setSelectedBatch("C")}
-                                        />
-
-                                        <span className="batch-card-content">
-                                            <strong>C Batch</strong>
-                                            <small>Students learning C</small>
-                                        </span>
-
-                                    </label>
+                                    </table>
 
                                 </div>
 
                             </div>
 
-                        )}
+                        </section>
 
-                        {/* Selected Students Table */}
-                        <div className="selected-students-section">
+                        {/* Form Actions */}
+                        <div className="form-actions">
 
-                            <div className="table-heading">
+                            <button
+                                type="button"
+                                className="btn-secondary"
+                                onClick={handleReset}
+                            >
+                                Reset
+                            </button>
 
-                                <div>
-                                    <h3>Selected Students</h3>
-
-                                    <p>
-                                        {selectedStudentList.length === 0
-                                            ? "No students selected"
-                                            : selectedStudentList.length + " student(s) selected"}
-                                    </p>
-                                </div>
-
-                            </div>
-
-                            <div className="table-container">
-
-                                <table className="selected-students-table">
-
-                                    <thead>
-                                        <tr>
-                                            <th>Student ID</th>
-                                            <th>Student Name</th>
-                                            <th>Email</th>
-                                            <th>Batch</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-
-                                        {selectedStudentList.length === 0 ? (
-
-                                            <tr>
-                                                <td colSpan="5" className="empty-table">
-                                                    No students selected yet.
-                                                </td>
-                                            </tr>
-
-                                        ) : (
-
-                                            selectedStudentList.map((student) => (
-
-                                                <tr key={student.id}>
-
-                                                    <td>{student.id}</td>
-                                                    <td>{student.name}</td>
-                                                    <td>{student.email}</td>
-                                                    <td>{student.batch}</td>
-
-                                                    <td>
-
-                                                        {assignmentType === "individual" ? (
-
-                                                            <button
-                                                                type="button"
-                                                                className="remove-student"
-                                                                onClick={() =>
-                                                                    removeStudent(student.id)
-                                                                }
-                                                            >
-                                                                Remove
-                                                            </button>
-
-                                                        ) : (
-
-                                                            "Batch Member"
-
-                                                        )}
-
-                                                    </td>
-
-                                                </tr>
-
-                                            ))
-
-                                        )}
-
-                                    </tbody>
-
-                                </table>
-
-                            </div>
+                            <button
+                                type="submit"
+                                className="btn-primary"
+                            >
+                                Create Assignment
+                            </button>
 
                         </div>
 
-                    </section>
-
-                    {/* Form Actions */}
-                    <div className="form-actions">
-
-                        <button
-                            type="button"
-                            className="btn-secondary"
-                            onClick={handleReset}
-                        >
-                            Reset
-                        </button>
-
-                        <button
-                            type="submit"
-                            className="btn-primary"
-                        >
-                            Create Assignment
-                        </button>
-
-                    </div>
-
-                </form>
-
+                    </form>
+                    
+                </section>
             </main>
 
         </div>
