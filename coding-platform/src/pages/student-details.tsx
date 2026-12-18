@@ -11,6 +11,7 @@ interface Student {
     batch: string;
     lifelines?: string;
     account?: string;
+   
 }
 
 // Assignment details type
@@ -34,7 +35,7 @@ interface StudentDetailsState {
     searchValue: string;
     formData: StudentFormData;
 }
-//
+
 class StudentDetails extends Component<{}, StudentDetailsState> {
 
     constructor(props: {}) {
@@ -48,6 +49,7 @@ class StudentDetails extends Component<{}, StudentDetailsState> {
         if (savedStudents) {
             initialStudents = JSON.parse(savedStudents) as Student[];
         }
+
         else {
             initialStudents = [
                 {
@@ -76,10 +78,7 @@ class StudentDetails extends Component<{}, StudentDetailsState> {
 
     // Save students when component loads
     componentDidMount() {
-        localStorage.setItem(
-            "students",
-            JSON.stringify(this.state.students)
-        );
+        localStorage.setItem("students", JSON.stringify(this.state.students));
     }
 
     // Save students whenever student data changes
@@ -88,20 +87,15 @@ class StudentDetails extends Component<{}, StudentDetailsState> {
         prevState: Readonly<StudentDetailsState>
     ) {
         if (prevState.students !== this.state.students) {
-            localStorage.setItem(
-                "students",
-                JSON.stringify(this.state.students)
-            );
+            localStorage.setItem("students",JSON.stringify(this.state.students));
         }
     }
 
     // Get assignments from localStorage
     getAssignments(): AssignmentData[] {
-        return JSON.parse(
-            localStorage.getItem("assignments") || "[]"
-        ) as AssignmentData[];
+        return JSON.parse(localStorage.getItem("assignments") || "[]") as AssignmentData[];
     }
-
+   
     // Get assignment count for one student
     getStudentAssignments(studentId: string): AssignmentData[] {
         const assignments = this.getAssignments();
@@ -124,9 +118,7 @@ class StudentDetails extends Component<{}, StudentDetailsState> {
     };
 
     // Add student
-    handleAddStudent = (
-        event: FormEvent<HTMLFormElement>
-    ) => {
+    handleAddStudent = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const existingStudent = this.state.students.find(
@@ -180,18 +172,10 @@ class StudentDetails extends Component<{}, StudentDetailsState> {
         const filteredStudents = this.state.students.filter(
             (student) => {
                 return (
-                    student.id.toLowerCase().includes(
-                        this.state.searchValue.toLowerCase()
-                    ) ||
-                    student.name.toLowerCase().includes(
-                        this.state.searchValue.toLowerCase()
-                    ) ||
-                    student.email.toLowerCase().includes(
-                        this.state.searchValue.toLowerCase()
-                    ) ||
-                    student.batch.toLowerCase().includes(
-                        this.state.searchValue.toLowerCase()
-                    )
+                    student.id.toLowerCase().includes(this.state.searchValue.toLowerCase()) ||
+                    student.name.toLowerCase().includes(this.state.searchValue.toLowerCase()) ||
+                    student.email.toLowerCase().includes(this.state.searchValue.toLowerCase()) ||
+                    student.batch.toLowerCase().includes(this.state.searchValue.toLowerCase())
                 );
             }
         );
@@ -211,25 +195,15 @@ class StudentDetails extends Component<{}, StudentDetailsState> {
 
                     <nav className="nav-links">
 
-                        <h3>
-                            <Link to="/dashboard">Dashboard</Link>
-                        </h3>
+                        <h3><Link to="/dashboard">Dashboard</Link></h3>
 
-                        <h3>
-                            <Link to="/student-details">Students</Link>
-                        </h3>
+                        <h3><Link to="/student-details">Students</Link></h3>
 
-                        <h3>
-                            <Link to="/assignment">Assignments</Link>
-                        </h3>
+                        <h3><Link to="/assignment">Assignments</Link></h3>
 
-                        <h3>
-                            <Link to="/submissions">Submissions</Link>
-                        </h3>
+                        <h3><Link to="/submissions">Submissions</Link></h3>
 
-                        <h3>
-                            <Link to="/notification">Requests</Link>
-                        </h3>
+                        <h3><Link to="/notification">Requests</Link></h3>
 
                     </nav>
 

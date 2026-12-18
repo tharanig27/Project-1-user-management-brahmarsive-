@@ -138,25 +138,15 @@ function Notification() {
 
                 <nav className="nav-links">
 
-                    <h3>
-                        <Link to="/dashboard">Dashboard</Link>
-                    </h3>
+                    <h3><Link to="/dashboard">Dashboard</Link></h3>
 
-                    <h3>
-                        <Link to="/student-details">Students</Link>
-                    </h3>
+                    <h3><Link to="/student-details">Students</Link></h3>
 
-                    <h3>
-                        <Link to="/assignment">Assignments</Link>
-                    </h3>
+                    <h3><Link to="/assignment">Assignments</Link></h3>
 
-                    <h3>
-                        <Link to="/submissions">Submissions</Link>
-                    </h3>
+                    <h3><Link to="/submissions">Submissions</Link></h3>
 
-                    <h3>
-                        <Link to="/notification">Requests</Link>
-                    </h3>
+                    <h3><Link to="/notification">Requests</Link></h3>
 
                 </nav>
 
@@ -169,7 +159,6 @@ function Notification() {
             {/* Main Content */}
             <main className="main-area">
 
-                {/* Topbar */}
                 <header className="topbar">
 
                     <div>
@@ -189,7 +178,6 @@ function Notification() {
 
                 {/* Notification Content */}
                 <section className="content">
-
                     {/* Page Heading */}
                     <div className="page-heading">
 
@@ -231,8 +219,7 @@ function Notification() {
                     {/* Filter Buttons */}
                     <div className="notification-filter">
 
-                        <button
-                            onClick={() => setFilter("All")}
+                        <button onClick={() => setFilter("All")}
                             className={filter === "All" ? "filter-active" : ""}
                         >
                             All

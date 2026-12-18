@@ -1,7 +1,11 @@
-
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import {useState} from "react";
 
 function TrainerDashboard() {
+    const navigate = useNavigate();
+
+    const[student,setStudent]= useState<number>();
+    let studentCount=JSON.parse(localStorage.getItem("students")||"[]").length
 
     return (
 
@@ -20,23 +24,15 @@ function TrainerDashboard() {
 
                 <nav className="nav-links">
 
-                    <h3>
-                        <Link to="/dashboard">Dashboard</Link>
-                    </h3>
+                    <h3><Link to="/dashboard">Dashboard</Link></h3>
 
-                    <h3>
-                        <Link to="/student-details">Students</Link>
-                    </h3>
+                    <h3><Link to="/student-details">Students</Link></h3>
 
-                    <h3>
-                        <Link to="/assignment">Assignments</Link>
-                    </h3>
+                    <h3><Link to="/assignment">Assignments</Link></h3>
 
                     <h3>Submissions</h3>
 
-                    <h3>
-                        <Link to="/notification">Requests</Link>
-                    </h3>
+                    <h3><Link to="/notification">Requests</Link></h3>
 
                 </nav>
 
@@ -55,9 +51,7 @@ function TrainerDashboard() {
                     <div>
                         <strong>Trainer Dashboard</strong>
                         <br />
-                        <small>
-                            Guide learning, inspire growth, and track success with SkillTrack.
-                        </small>
+                        <small>Guide learning, inspire growth, and track success with SkillTrack.</small>
                     </div>
 
                     <div className="user-chip">
@@ -81,7 +75,7 @@ function TrainerDashboard() {
                             </p>
                         </div>
 
-                        <button>+ Create assignment</button>
+                        <button onClick={()=>navigate("/assignment")}>+ Create assignment</button>
 
                     </div>
 
@@ -90,7 +84,7 @@ function TrainerDashboard() {
 
                         <article className="stat-card">
                             <p><b>Total students</b></p>
-                            <div className="stat-value">48</div>
+                            <div className="stat-value">{studentCount}</div>
                             <div className="stat-foot">Total 3 batches</div>
                         </article>
 
